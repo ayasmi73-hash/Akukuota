@@ -2,53 +2,51 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AkuKuota</title>
-<meta name="theme-color" content="#0f2a5c">
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:linear-gradient(180deg,#071a3d,#0f2a5c);color:#fff;min-height:100vh;padding:20px}
-.card{max-width:480px;margin:20px auto;background:#fff;color:#111;border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-h1{text-align:center;margin:0;color:#0f2a5c}
-.sub{text-align:center;color:#555;margin:8px 0 20px}
-label{font-weight:bold;display:block;margin-top:16px}
-input{width:100%;padding:14px;margin-top:6px;border:2px solid #dbe4ff;border-radius:14px;font-size:18px}
-button{width:100%;padding:16px;margin-top:22px;border:0;border-radius:16px;background:#1463ff;color:#fff;font-size:18px;font-weight:bold}
-.hasil{display:none;margin-top:22px;background:#eef4ff;border-radius:18px;padding:18px;line-height:1.7}
-.besar{font-size:28px;font-weight:bold;color:#0f2a5c}
-.aman{color:#078a3d;font-weight:bold}
-.boros{color:#d97706;font-weight:bold}
-.tips{margin-top:16px;color:#444;line-height:1.6}
+body{font-family:sans-serif;background:#fff7ed;margin:0;padding:20px;text-align:center}
+.card{background:white;max-width:400px;margin:auto;padding:25px;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+h1{color:#ea580c}
+input{width:90%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{background:#ea580c;color:white;border:none;padding:14px;width:95%;border-radius:10px;font-size:17px;font-weight:bold}
+#hasil{margin-top:20px;font-size:17px;line-height:1.6}
+.bar{background:#e5e7eb;height:18px;border-radius:10px;overflow:hidden;margin:10px 0}
+#isi{background:#ea580c;height:100%;width:0%}
+.peringatan{padding:12px;border-radius:10px;font-weight:bold;margin-top:12px}
+.aman{background:#dcfce7;color:#166534}
+.hati{background:#fef9c3;color:#854d0e}
+.bahaya{background:#fee2e2;color:#991b1b}
 </style>
 </head>
 <body>
 <div class="card">
 <h1>📶 AkuKuota</h1>
-<p class="sub">Hitung sisa kuota biar gak boros</p>
-<label>Kuota Total (GB)</label>
-<input id="total" type="number" step="0.1" placeholder="Contoh: 30">
-<label>Sudah Terpakai (GB)</label>
-<input id="pakai" type="number" step="0.1" placeholder="Contoh: 12">
-<label>Sisa Hari Masa Aktif</label>
-<input id="hari" type="number" step="1" placeholder="Contoh: 15">
+<p>Hitung sisa kuotamu biar gak boncos!</p>
+<input id="total" type="number" placeholder="Kuota Total (GB) contoh: 30">
+<input id="pakai" type="number" placeholder="Sudah Terpakai (GB) contoh: 12">
+<input id="hari" type="number" placeholder="Sisa Hari contoh: 15">
 <button onclick="hitung()">Hitung Kuotaku</button>
-<div class="hasil" id="hasil"></div>
-<p class="tips"><b>Tips hemat:</b> pakai WiFi buat video, turunkan kualitas video ke 360p, matikan update otomatis aplikasi.</p>
+<div id="hasil"></div>
 </div>
 <script>
 function hitung(){
-var total=parseFloat(document.getElementById('total').value);
-var pakai=parseFloat(document.getElementById('pakai').value);
-var hari=parseFloat(document.getElementById('hari').value);
-var box=document.getElementById('hasil');
-if(!total||pakai<0||!hari||hari<=0){alert('Isi semua kotak dulu ya');return;}
-var sisa=total-pakai;
-if(sisa<0)sisa=0;
-var perHari=sisa/hari;
-var persen=total?Math.round((sisa/total)*100):0;
-var status=perHari>=1?'<span class="aman">✅ Aman, kuota cukup</span>':'<span class="boros">⚠️ Hati-hati, harus hemat</span>';
-box.style.display='block';
-box.innerHTML='Sisa Kuota Kamu<br><span class="besar">'+sisa.toFixed(2)+' GB</span> ('+persen+'%)<br>Boleh dipakai per hari: <b>'+perHari.toFixed(2)+' GB / hari</b><br>Selama: <b>'+hari+' hari</b><br>'+status;
+let total=parseFloat(document.getElementById('total').value);
+let pakai=parseFloat(document.getElementById('pakai').value);
+let hari=parseFloat(document.getElementById('hari').value);
+if(!total||hari<=0){alert('Isi dulu ya!');return;}
+let sisa=total-pakai;
+let persen=sisa/total*100;
+let perHari=sisa/hari;
+let kelas, pesan;
+if(persen>50){kelas='aman';pesan='🟢 Aman! Kuotamu masih banyak.';}
+else if(persen>=20){kelas='hati';pesan='🟡 Hati-hati! Mulai hemat ya.';}
+else{kelas='bahaya';pesan='🔴 Bahaya! Kuota mau habis!';}
+document.getElementById('hasil').innerHTML=
+'Sisa Kuota: <b>'+sisa.toFixed(2)+' GB ('+persen.toFixed(0)+'%)</b>'+
+'<div class="bar"><div id="isi" style="width:'+persen+'%"></div></div>'+
+'Boleh pakai: <b>'+perHari.toFixed(2)+' GB per hari</b>'+
+'<div class="peringatan '+kelas+'">'+pesan+'</div>';
 }
 </script>
 </body>
