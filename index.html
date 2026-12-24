@@ -48,6 +48,9 @@ document.getElementById('hasil').innerHTML=
 '<div class="bar"><div id="isi" style="width:'+persen+'%"></div></div>'+
 'Boleh pakai: <b>'+perHari.toFixed(2)+' GB per hari</b>'+
 '<div class="peringatan '+kelas+'">'+pesan+'</div>';
+let tgl=new Date();tgl.setDate(tgl.getDate()+hari);
+let tglTeks=tgl.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+document.getElementById('hasil').innerHTML+='<br><br>📅 Kuota berakhir: <b>'+tglTeks+'</b>';
 }
 </script>
 </body>
