@@ -52,6 +52,7 @@ let tgl=new Date();tgl.setDate(tgl.getDate()+hari);
 let tglTeks=tgl.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
 document.getElementById('hasil').innerHTML+='<br><br>📅 Kuota berakhir: <b>'+tglTeks+'</b>';
 }
+  document.querySelectorAll('input').forEach(function(el){el.value=localStorage.getItem(el.id)||'';el.addEventListener('input',function(){localStorage.setItem(el.id,el.value);});});
 </script>
 </body>
 </html>
